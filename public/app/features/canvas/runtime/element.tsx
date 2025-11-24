@@ -771,7 +771,7 @@ export class ElementState implements LayerElement {
     }
 
     const scene = this.getScene();
-    if (oldName !== newName && scene) {
+    if (scene) {
       if (isConnectionTarget(this, scene.byName)) {
         getConnectionsByTarget(this, scene).forEach((connection) => {
           connection.info.targetName = newName;
@@ -1090,7 +1090,7 @@ export class ElementState implements LayerElement {
     );
   };
 
-  render() {
+  renderElement() {
     const { item, div } = this;
     const scene = this.getScene();
     const isSelected = div && scene && scene.selecto && scene.selecto.getSelectedTargets().includes(div);
