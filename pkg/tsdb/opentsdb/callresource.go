@@ -110,9 +110,9 @@ func (s *Service) HandleAggregatorsQuery(rw http.ResponseWriter, req *http.Reque
 	}
 
 	var aggregators []string
-	if err := json.Unmarshal(responseBody, &aggregators); err != nil {
+	err = json.Unmarshal(responseBody, &aggregators)
+	if err != nil {
 		http.Error(rw, fmt.Sprintf("failed to unmarshal aggregators response: %v", err), http.StatusInternalServerError)
-		return
 	}
 
 	sort.Strings(aggregators)
@@ -131,7 +131,7 @@ func (s *Service) HandleAggregatorsQuery(rw http.ResponseWriter, req *http.Reque
 		}
 	}
 
-	rw.WriteHeader(res.StatusCode)
+	rw.WriteHeader(http.StatusOK)
 	if _, err := rw.Write(sortedResponse); err != nil {
 		logger.Error("Failed to write response", "error", err)
 		return
@@ -153,7 +153,7 @@ func (s *Service) HandleFiltersQuery(rw http.ResponseWriter, req *http.Request) 
 		return
 	}
 
-	u.Path = path.Join(u.Path, "/api/config/filters")
+	u.Path = path.Join(u.Path, "api/config/filters")
 	httpReq, err := http.NewRequestWithContext(req.Context(), http.MethodGet, u.String(), nil)
 	if err != nil {
 		http.Error(rw, fmt.Sprintf("failed to create request: %v", err), http.StatusInternalServerError)

@@ -198,8 +198,8 @@ export default class OpenTsDatasource extends DataSourceWithBackend<OpenTsdbQuer
 
             for (const frame of response.data) {
               const annotationObject = annotation.isGlobal
-                ? frame.meta?.custom?.globalAnnotations
-                : frame.meta?.custom?.annotations;
+                ? frame.meta?.custom?.annotations
+                : frame.meta?.custom?.globalAnnotations;
 
               if (annotationObject && isArray(annotationObject)) {
                 annotationObject.forEach((ann) => {
