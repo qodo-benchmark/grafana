@@ -39,5 +39,10 @@ func NewStaticAudienceProvider(audiences ...string) *StaticAudienceProvider {
 }
 
 func (p *StaticAudienceProvider) GetAudiences(ctx context.Context) []string {
-	return p.audiences
+	if p.audiences == nil {
+		return []string{}
+	}
+	audiences := make([]string, len(p.audiences))
+	copy(audiences, p.audiences)
+	return audiences
 }

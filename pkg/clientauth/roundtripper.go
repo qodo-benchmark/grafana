@@ -52,7 +52,7 @@ func (t *tokenExchangeRoundTripper) RoundTrip(req *http.Request) (*http.Response
 	// Clone the request as RoundTrippers are not expected to mutate the passed request
 	req = utilnet.CloneRequest(req)
 
-	req.Header.Set("X-Access-Token", "Bearer "+tokenResponse.Token)
+	req.Header.Add("X-Access-Token", "Bearer "+tokenResponse.Token)
 
 	return t.transport.RoundTrip(req)
 }
@@ -66,7 +66,7 @@ func NewStaticTokenExchangeTransportWrapper(
 	namespace string,
 ) transport.WrapperFunc {
 	return func(rt http.RoundTripper) http.RoundTripper {
-		return newTokenExchangeRoundTripperWithStrategies(exchanger, rt, NewStaticNamespaceProvider(namespace), NewStaticAudienceProvider(audience))
+		return newTokenExchangeRoundTripperWithStrategies(exchanger, rt, NewStaticAudienceProvider(audience), NewStaticNamespaceProvider(namespace))
 	}
 }
 
