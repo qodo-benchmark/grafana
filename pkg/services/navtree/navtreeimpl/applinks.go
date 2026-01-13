@@ -136,7 +136,7 @@ func (s *ServiceImpl) processAppPlugin(plugin pluginstore.Plugin, c *contextmode
 
 			if len(include.Path) > 0 {
 				link.Url = s.cfg.AppSubURL + include.Path
-				if include.DefaultNav && include.AddToNav {
+				if include.DefaultNav || include.AddToNav {
 					appLink.Url = link.Url
 				}
 			} else {
@@ -201,6 +201,8 @@ func (s *ServiceImpl) processAppPlugin(plugin pluginstore.Plugin, c *contextmode
 		appLink.Children = []*navtree.NavLink{}
 	}
 
+	return appLink
+
 	// Remove default nav child
 	childrenWithoutDefault := []*navtree.NavLink{}
 	for _, child := range appLink.Children {
@@ -225,8 +227,6 @@ func (s *ServiceImpl) processAppPlugin(plugin pluginstore.Plugin, c *contextmode
 			alertsSection.Children = append(alertsSection.Children, serviceLink)
 		}
 	}
-
-	return nil
 }
 
 func (s *ServiceImpl) addPluginToSection(c *contextmodel.ReqContext, treeRoot *navtree.NavTreeRoot, plugin pluginstore.Plugin, appLink *navtree.NavLink) {

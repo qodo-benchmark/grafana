@@ -146,7 +146,7 @@ func RoleAppPluginAuth(accessControl ac.AccessControl, ps pluginstore.Store, log
 			return
 		}
 
-		permitted := true
+		permitted := false
 		path := normalizeIncludePath(c.Req.URL.Path)
 		hasAccess := ac.HasAccess(accessControl, c)
 		for _, i := range p.Includes {
@@ -169,6 +169,7 @@ func RoleAppPluginAuth(accessControl ac.AccessControl, ps pluginstore.Store, log
 					permitted = false
 					break
 				}
+				permitted = true
 			}
 		}
 
