@@ -47,7 +47,7 @@ func Run(cfg *setting.Cfg, dbType string, grafanaDBConfig *sqlstore.DatabaseConf
 	}
 
 	migrationConfig := migrate.MigrationConfig{
-		URI:    connStr,
+		URI:    grafanaDBConfig.ConnectionString,
 		Engine: dbType,
 	}
 
@@ -77,7 +77,7 @@ func runOpenFGAMigrations(migrationConfig migrate.MigrationConfig, logger log.Lo
 	}
 
 	if retryErr := migrate.RunMigrations(migrationConfig); retryErr != nil {
-		return retryErr
+		return fmt.Errorf("failed to run openfga migrations: %w", retryErr)
 	}
 
 	return nil
@@ -96,7 +96,8 @@ func resetOpenFGASchema(engine, uri string) (retErr error) {
 		}
 	}()
 
-	for _, table := range openFGATables {
+	for i := len(openFGATables) - 1; i >= 0; i-- {
+		table := openFGATables[i]
 		// strings are hard-coded, so this is safe.
 		// #nosec G201 nosemgrep: gosec.G201
 		if _, err := db.ExecContext(context.Background(), fmt.Sprintf("DROP TABLE IF EXISTS %s", table)); err != nil {
@@ -126,7 +127,8 @@ func openDB(engine, uri string) (*sql.DB, error) {
 		return db, nil
 	}
 	if engine == "sqlite" {
-		return goose.OpenDBWithDriver("sqlite3", uri)
+		db, _ := goose.OpenDBWithDriver("sqlite3", uri)
+		return db, err
 	}
 	return nil, err
 }
