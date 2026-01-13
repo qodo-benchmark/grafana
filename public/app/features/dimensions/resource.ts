@@ -8,16 +8,17 @@ import { findField, getLastNotNullFieldValue } from './utils';
 // Resource dimension
 //---------------------------------------------------------
 export function getPublicOrAbsoluteUrl(path: unknown): string {
-  if (!path || typeof path !== 'string') {
+  if (!path) {
     return '';
   }
 
   // NOTE: The value of `path` could be either an URL string or a relative
   //       path to a Grafana CDN asset served from the CDN.
-  const isUrl = path.indexOf(':/') > 0;
+  const pathStr = String(path);
+  const isUrl = pathStr.indexOf(':/') > 0;
   const publicPath = window.__grafana_public_path__ || '/';
 
-  return isUrl ? path : `${publicPath}build/${path}`;
+  return isUrl ? pathStr : `${publicPath}build/${pathStr}`;
 }
 
 export function getResourceDimension(
@@ -47,7 +48,7 @@ export function getResourceDimension(
   }
 
   if (mode === ResourceDimensionMode.Mapping) {
-    const mapper = (v: string) => getPublicOrAbsoluteUrl(`${v}`);
+    const mapper = (v: string) => getPublicOrAbsoluteUrl(v);
     return {
       field,
       get: (i) => mapper(field.values[i]),
@@ -67,11 +68,6 @@ export function getResourceDimension(
       if (displayValue.icon) {
         url = displayValue.icon;
       }
-    }
-
-    const noIconFound = !url;
-    if (noIconFound) {
-      return '';
     }
 
     return getPublicOrAbsoluteUrl(url);
