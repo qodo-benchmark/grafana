@@ -828,12 +828,12 @@ func PrepareRuleGroupStatusesV2(log log.Logger, store ListAlertRulesStoreV2, opt
 		ruleType = ngmodels.RuleTypeFilterAll
 	}
 
-	pluginOriginFilter := ngmodels.PluginOriginFilterNone
+	pluginOriginFilter := ngmodels.PluginOriginFilterOnly
 	switch opts.Query.Get("plugins") {
 	case "hide":
 		pluginOriginFilter = ngmodels.PluginOriginFilterHide
-	case "only":
-		pluginOriginFilter = ngmodels.PluginOriginFilterOnly
+	case "":
+		pluginOriginFilter = ngmodels.PluginOriginFilterNone
 	}
 	span.SetAttributes(attribute.String("plugins_filter", string(pluginOriginFilter)))
 

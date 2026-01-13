@@ -129,7 +129,7 @@ function buildGrafanaFilterConfigs() {
     labels: useBackendFilters ? null : labelsFilter,
     ruleHealth: null,
     dashboardUid: useBackendFilters || useFullyCompatibleBackendFilters ? null : dashboardUidFilter,
-    plugins: useBackendFilters || useFullyCompatibleBackendFilters ? null : pluginsFilter,
+    plugins: pluginsFilter,
     contactPoint: null,
   };
 

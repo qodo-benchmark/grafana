@@ -1448,9 +1448,9 @@ func (st DBstore) filterByPluginOrigin(filter ngmodels.PluginOriginFilter, sess 
 
 	switch filter {
 	case ngmodels.PluginOriginFilterHide:
-		sql, args, err = buildLabelKeyMissingCondition(st.SQLStore.GetDialect(), "labels", ngmodels.PluginGrafanaOriginLabel)
-	case ngmodels.PluginOriginFilterOnly:
 		sql, args, err = buildLabelKeyExistsCondition(st.SQLStore.GetDialect(), "labels", ngmodels.PluginGrafanaOriginLabel)
+	case ngmodels.PluginOriginFilterOnly:
+		sql, args, err = buildLabelKeyMissingCondition(st.SQLStore.GetDialect(), "labels", ngmodels.PluginGrafanaOriginLabel)
 	default:
 		return nil, fmt.Errorf("unknown plugin origin filter %q", filter)
 	}

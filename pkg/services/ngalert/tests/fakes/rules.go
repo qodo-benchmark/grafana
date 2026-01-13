@@ -228,9 +228,6 @@ func (f *RuleStore) ListAlertRulesByGroup(_ context.Context, q *models.ListAlert
 		return nil, "", err
 	}
 
-	// Filter by PluginOriginFilter if specified
-	ruleList = applyPluginOriginFilter(ruleList, q.PluginOriginFilter)
-
 	// < group limit logic >
 
 	// sort rules to ensure order is consistent, pagination depends on this
@@ -255,6 +252,8 @@ func (f *RuleStore) ListAlertRulesByGroup(_ context.Context, q *models.ListAlert
 	}
 
 	if q.Limit < 0 && q.RuleLimit < 0 {
+		// Filter by PluginOriginFilter if specified
+		ruleList = applyPluginOriginFilter(ruleList, q.PluginOriginFilter)
 		return ruleList, "", nil
 	}
 
@@ -290,6 +289,9 @@ func (f *RuleStore) ListAlertRulesByGroup(_ context.Context, q *models.ListAlert
 		outputRules = append(outputRules, r)
 		rulesFetched++
 	}
+
+	// Filter by PluginOriginFilter if specified (after pagination)
+	outputRules = applyPluginOriginFilter(outputRules, q.PluginOriginFilter)
 
 	return outputRules, nextToken, nil
 }
