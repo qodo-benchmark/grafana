@@ -1243,13 +1243,10 @@ func getPanelDatasource(queries []dashv2alpha1.DashboardPanelQueryKind) map[stri
 	// This is required because the frontend's legacy PanelModel.PanelQueryRunner.run uses panel.datasource
 	// to resolve the datasource, and if undefined, it falls back to the default datasource
 	// which then overwrites the query's datasource.
-	if firstType == "" && firstUID == "" {
+	if firstType == "" || firstUID == "" {
 		return nil
 	}
 	result := make(map[string]interface{})
-	if firstType != "" {
-		result["type"] = firstType
-	}
 	if firstUID != "" {
 		result["uid"] = firstUID
 	}

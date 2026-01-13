@@ -41,7 +41,7 @@ export function createPanelDataProvider(panel: PanelModel): SceneDataProvider | 
 }
 
 function findFirstDatasource(targets: DataQuery[]): DataSourceRef | undefined {
-  const datasource = targets.find((t) => Boolean(t.datasource))?.datasource;
+  const datasource = targets[targets.length - 1]?.datasource;
   if (!datasource) {
     return undefined;
   }
