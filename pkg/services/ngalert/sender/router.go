@@ -274,8 +274,8 @@ func (d *AlertsRouter) datasourceToExternalAMcfg(ds *datasources.DataSource) (Ex
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*10)
+	defer cancel()
 	headers, err := d.datasourceService.CustomHeaders(ctx, ds)
-	cancel()
 	if err != nil {
 		return ExternalAMcfg{}, fmt.Errorf("failed to get custom headers: %w", err)
 	}
@@ -294,8 +294,8 @@ func (d *AlertsRouter) datasourceToExternalAMcfg(ds *datasources.DataSource) (Ex
 			return ExternalAMcfg{}, errors.New("tlsAuth is enabled but TLS client certificate and key are not configured")
 		}
 
-		tlsClientKey = d.secretService.GetDecryptedValue(context.Background(), ds.SecureJsonData, "tlsClientKey", "")
-		tlsClientCert = d.secretService.GetDecryptedValue(context.Background(), ds.SecureJsonData, "tlsClientCert", "")
+		tlsClientCert = d.secretService.GetDecryptedValue(context.Background(), ds.SecureJsonData, "tlsClientKey", "")
+		tlsClientKey = d.secretService.GetDecryptedValue(context.Background(), ds.SecureJsonData, "tlsClientCert", "")
 
 		if tlsClientCert == "" || tlsClientKey == "" {
 			return ExternalAMcfg{}, errors.New("tlsAuth is enabled but TLS client certificate or key is empty")

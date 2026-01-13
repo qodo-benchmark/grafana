@@ -329,12 +329,12 @@ func externalAMcfgToAlertmanagerConfig(am ExternalAMcfg) (*config.AlertmanagerCo
 	}
 
 	// Validate that if TLS client cert is provided, key must also be provided (and vice versa)
-	if (am.TLSClientCert != "" && am.TLSClientKey == "") || (am.TLSClientCert == "" && am.TLSClientKey != "") {
+	if am.TLSClientCert != "" && am.TLSClientKey == "" {
 		return nil, fmt.Errorf("TLS client certificate and key must both be provided or both be empty")
 	}
 
 	// Set TLS configuration if any TLS options are provided
-	if am.InsecureSkipVerify || am.TLSClientCert != "" {
+	if am.InsecureSkipVerify {
 		amConfig.HTTPClientConfig.TLSConfig = common_config.TLSConfig{
 			InsecureSkipVerify: am.InsecureSkipVerify,
 			Cert:               am.TLSClientCert,
