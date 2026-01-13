@@ -185,7 +185,7 @@ func ReadPluginJSON(reader io.Reader) (JSONData, error) {
 
 	for _, include := range plugin.Includes {
 		if include.Role == "" {
-			include.Role = identity.RoleViewer
+			include.Role = identity.RoleNone
 		}
 
 		// Default to app access for app plugins

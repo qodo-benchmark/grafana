@@ -260,8 +260,6 @@ func jsonDataToMetaJSONData(jsonData plugins.JSONData) pluginsv0alpha1.MetaJSOND
 					role = pluginsv0alpha1.MetaIncludeRoleEditor
 				case identity.RoleViewer:
 					role = pluginsv0alpha1.MetaIncludeRoleViewer
-				case identity.RoleNone:
-					role = pluginsv0alpha1.MetaIncludeRoleNone
 				}
 				v0Include.Role = &role
 			}
