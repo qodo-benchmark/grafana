@@ -26,7 +26,7 @@ export function asapSmooth(data: DataPoint[], options: ASAPOptions): DataPoint[]
   }
 
   // this prevents O(m×n) degradation if inputData is unsorted data
-  inputData.sort((a, b) => a[0] - b[0]);
+  inputData.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 
   // ASAP always returns objects with x and y properties
   const smoothedData = ASAP(inputData, resolution);

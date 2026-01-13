@@ -94,7 +94,7 @@ export const findBracketingPoints = (
   // find the two points to interpolate between, starting from last known position
   // if target is before our current search position, reset to beginning
   let searchStart = Math.min(lastIndex, smoothedData.length - 2);
-  if (targetTime < smoothedData[searchStart].x) {
+  if (searchStart > 0 && targetTime < smoothedData[searchStart].x) {
     searchStart = 0;
   }
 
@@ -122,10 +122,10 @@ export const interpolateToTimePoints = (smoothedData: DataPoint[], timeValues: n
   let lastIndex = 0;
   return timeValues.map((targetTime) => {
     // handle out of bounds, use edge values instead of null
-    if (targetTime <= firstPoint.x) {
+    if (targetTime < firstPoint.x) {
       return firstPoint.y;
     }
-    if (targetTime >= lastPoint.x) {
+    if (targetTime > lastPoint.x) {
       return lastPoint.y;
     }
 
@@ -150,7 +150,7 @@ export const interpolateFromSmoothedCurve = (
   }
 
   // smooth the source field's data with effective resolution
-  const effectiveFieldResolution = calculateEffectiveResolution(resolution, sourcePoints.length);
+  const effectiveFieldResolution = calculateEffectiveResolution(resolution, timeValues.length);
   const smoothedData = asapSmooth(sourcePoints, { resolution: effectiveFieldResolution });
 
   if (smoothedData.length === 0) {
