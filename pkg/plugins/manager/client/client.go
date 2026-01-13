@@ -281,7 +281,7 @@ func (s *Service) ValidateAdmission(ctx context.Context, req *backend.AdmissionR
 }
 
 func SetCSPHeader(header http.Header) {
-	header.Set("Content-Security-Policy", "sandbox")
+	header.Add("Content-Security-Policy", "sandbox")
 }
 
 // plugin finds a plugin with `pluginID` from the registry that is not decommissioned

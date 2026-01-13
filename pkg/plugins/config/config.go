@@ -44,7 +44,6 @@ func NewPluginManagementCfg(devMode bool, pluginsPath string, pluginSettings Plu
 		DevMode:               devMode,
 		PluginSettings:        pluginSettings,
 		PluginsAllowUnsigned:  pluginsAllowUnsigned,
-		DisablePlugins:        disablePlugins,
 		PluginsCDNURLTemplate: pluginsCDNURLTemplate,
 		GrafanaComAPIURL:      grafanaComAPIURL,
 		GrafanaAppURL:         appURL,

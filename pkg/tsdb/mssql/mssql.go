@@ -50,12 +50,12 @@ func (s *Service) QueryData(ctx context.Context, req *backend.QueryDataRequest) 
 
 func NewInstanceSettings(logger log.Logger) datasource.InstanceFactoryFunc {
 	return func(ctx context.Context, settings backend.DataSourceInstanceSettings) (instancemgmt.Instance, error) {
+		pluginCfg := backend.PluginConfigFromContext(ctx)
 		grafCfg := backend.GrafanaConfigFromContext(ctx)
 		sqlCfg, err := grafCfg.SQL()
 		if err != nil {
 			return nil, err
 		}
-		pluginCfg := backend.PluginConfigFromContext(ctx)
 
 		jsonData := sqleng.JsonData{
 			MaxOpenConns:      sqlCfg.DefaultMaxOpenConns,
