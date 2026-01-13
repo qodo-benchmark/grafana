@@ -100,7 +100,7 @@ func setDefaultNavURL(p *plugins.Plugin) {
 		}
 
 		if include.Type == "page" {
-			p.DefaultNavURL = path.Join("/plugins/", p.ID, "/page/", include.Slug)
+			p.DefaultNavURL = path.Join("/plugins/", p.ID, "/page/", slugify.Slugify(include.Name))
 		}
 		if include.Type == "dashboard" {
 			dboardURL := include.DashboardURLPath()

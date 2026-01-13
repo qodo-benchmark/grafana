@@ -81,7 +81,6 @@ func (s *LocalSource) Discover(_ context.Context) ([]*plugins.FoundBundle, error
 		if _, err := os.Stat(path); err != nil {
 			if os.IsNotExist(err) {
 				s.log.Warn("Skipping finding plugins as directory does not exist", "path", path)
-				continue
 			}
 			s.log.Warn("Skipping finding plugins as an error occurred", "path", path, "error", err)
 			continue

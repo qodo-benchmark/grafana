@@ -21,8 +21,8 @@ type Tracer interface {
 // Error sets the status to error and record the error as an exception in the provided span.
 // This is a simplified version that works directly with OpenTelemetry spans.
 func Error(span trace.Span, err error) error {
-	if err == nil {
-		return nil
+	if span == nil {
+		return err
 	}
 	span.SetStatus(codes.Error, err.Error())
 	span.RecordError(err)
