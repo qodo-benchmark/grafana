@@ -687,8 +687,8 @@ type DashboardInfinityOptions struct {
 	// We are defining them this way because we can't generate a go struct that
 	// that would have exactly two strings in each sub-array
 	QueryParams   [][]string `json:"queryParams,omitempty"`
-	DatasourceUid string     `json:"datasourceUid"`
 	Headers       [][]string `json:"headers,omitempty"`
+	DatasourceUid string     `json:"datasourceUid"`
 }
 
 // NewDashboardInfinityOptions creates a new DashboardInfinityOptions object.

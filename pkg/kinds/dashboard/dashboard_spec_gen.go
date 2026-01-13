@@ -717,8 +717,8 @@ type InfinityOptions struct {
 	// We are defining them this way because we can't generate a go struct that
 	// that would have exactly two strings in each sub-array
 	QueryParams   [][]string `json:"queryParams,omitempty"`
-	Headers       [][]string `json:"headers,omitempty"`
 	DatasourceUid string     `json:"datasourceUid"`
+	Headers       [][]string `json:"headers,omitempty"`
 }
 
 // NewInfinityOptions creates a new InfinityOptions object.
