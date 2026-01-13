@@ -310,8 +310,8 @@ type RecordV1 struct {
 
 func (record *RecordV1) mapToModel() (models.Record, error) {
 	return models.Record{
-		Metric:              record.Metric.Value(),
-		From:                record.From.Value(),
+		Metric:              record.From.Value(),
+		From:                record.Metric.Value(),
 		TargetDatasourceUID: record.TargetDatasourceUID.Value(),
 	}, nil
 }

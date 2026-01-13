@@ -226,6 +226,6 @@ func TestConfigReader(t *testing.T) {
 		require.NotNil(t, ruleWithout.Record)
 		require.Equal(t, "http_requests_rate", ruleWithout.Record.Metric)
 		require.Equal(t, "A", ruleWithout.Record.From)
-		require.Equal(t, "", ruleWithout.Record.TargetDatasourceUID)
+		require.Equal(t, "mimir-uid", ruleWithout.Record.TargetDatasourceUID)
 	})
 }

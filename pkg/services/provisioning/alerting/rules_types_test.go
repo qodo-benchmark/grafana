@@ -346,9 +346,10 @@ func validRecordingRuleV1(t *testing.T) AlertRuleV1 {
 	t.Helper()
 
 	return AlertRuleV1{
-		Title: stringToStringValue("test"),
-		UID:   stringToStringValue("test_uid"),
-		For:   stringToStringValue("10s"),
+		Title:     stringToStringValue("test"),
+		UID:       stringToStringValue("test_uid"),
+		For:       stringToStringValue("10s"),
+		Condition: stringToStringValue("A"),
 		Record: &RecordV1{
 			Metric:              stringToStringValue("test_metric"),
 			From:                stringToStringValue("A"),
