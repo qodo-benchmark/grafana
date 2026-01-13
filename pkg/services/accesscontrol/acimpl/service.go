@@ -433,12 +433,13 @@ func (s *Service) RegisterFixedRoles(ctx context.Context) error {
 	s.rolesMu.Lock()
 	defer s.rolesMu.Unlock()
 
+	s.isInitialized = true
+
 	s.registrations.Range(func(registration accesscontrol.RoleRegistration) bool {
 		s.registerRolesLocked(registration)
 		return true
 	})
 
-	s.isInitialized = true
 	return nil
 }
 
@@ -496,13 +497,11 @@ func (s *Service) DeclarePluginRoles(ctx context.Context, ID, name string, regs 
 
 		s.rolesMu.RLock()
 		initialized := s.isInitialized
-		s.rolesMu.RUnlock()
 		if initialized {
-			s.rolesMu.Lock()
 			s.registerRolesLocked(r)
-			s.rolesMu.Unlock()
 			s.cache.Flush()
 		}
+		s.rolesMu.RUnlock()
 	}
 
 	return nil
